@@ -18,7 +18,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Discover repeated terms from Reddit rising posts
+      - name: Discover trend candidates from Google Trends RSS
         run: python scripts/auto_discover_words.py
       - name: Commit updated word feed if changed
         run: |
@@ -28,6 +28,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No additions this run."
           else
-            git commit -m "Auto-discover new VYBE word candidates"
+            git commit -m "Auto-discover VYBE trend candidates"
             git push
           fi
+          
