@@ -1,4 +1,3 @@
-
 name: VYBE Auto Word Discovery
 
 on:
@@ -12,24 +11,20 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Run word discovery
+      - name: Discover slang-tagged candidates
         run: python scripts/auto_discover_words.py
-
-      - name: Commit new words
+      - name: Commit feed updates if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add words.json
-          git diff --cached --quiet || git commit -m "Auto-discover new VYBE words"
+          git diff --cached --quiet || git commit -m "Auto-discover VYBE slang candidates"
           git push
           
