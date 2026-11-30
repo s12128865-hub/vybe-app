@@ -4,84 +4,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VYBE ✦</title>
+<meta name="theme-color" content="#f4edff">
+<title>VYBE ✦ Your world</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:#f8f4ff;color:#393344;font-family:Arial,sans-serif}
-header{padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:900;color:#9877dc;letter-spacing:1px}
-.tagline{font-size:12px;color:#9b91ac}
-main{padding:12px 18px 100px}
-.welcome{background:linear-gradient(135deg,#e9ddff,#fce5f3,#fff0d8);padding:23px;border-radius:26px;margin-bottom:22px}
-.welcome h1{font-size:23px;margin:0 0 8px}
-.welcome p{font-size:13px;color:#6e627d;margin:0}
-.section-title{font-size:19px;margin:20px 0 13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{min-height:150px;padding:17px;border-radius:23px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#453b54;transition:transform .2s}
-.card:active{transform:scale(.97)}
-.card .emoji{font-size:30px}
-.card h3{margin:10px 0 5px;font-size:16px}
-.card p{font-size:11px;margin:0;line-height:1.5;color:#756980}
-.c1{background:#eee4ff}.c2{background:#ffe5ef}.c3{background:#fff0d6}.c4{background:#e1f3e8}.c5{background:#e2eaff}.c6{background:#fbe4ff}.c7{background:#ffeadf}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 5px 20px;display:flex;justify-content:space-around;border-top:1px solid #eee5f7}
-.nav{border:0;background:none;color:#92869f;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.nav span{font-size:20px}
-.nav.active{color:#9875d8;font-weight:bold}
-.page{display:none}
-.page.active{display:block}
-.back{border:0;background:#eee4ff;padding:10px 15px;border-radius:15px;color:#7555aa;margin-bottom:18px}
-@media(min-width:600px){main{max-width:650px;margin:auto}}
+body{margin:0;background:#faf7ff;color:#30283d;font-family:'Nunito',sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{padding:22px 20px 10px;display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:auto}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px;color:#8b6cce}
+.logo span{color:#ef9cb8}
+.heart{background:#fff;border-radius:50%;padding:11px;color:#d58caa}
+main{max-width:720px;margin:auto;padding:10px 18px 100px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#e8ddff,#fce1ec,#fff1cf);border-radius:28px;padding:25px 22px;margin:12px 0 23px;position:relative;overflow:hidden}
+.hero h1{font-size:29px;line-height:1.2;margin:0 0 8px}
+.hero p{margin:0;color:#6d627b;font-size:14px}
+.decoration{font-size:42px;position:absolute;right:15px;bottom:15px}
+.section-title{font-size:20px;font-weight:900;margin:22px 0 12px}
+.section-sub{color:#897e94;font-size:13px;margin-top:-5px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:18px 15px;border-radius:22px;min-height:126px;text-align:left;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile h3{margin:9px 0 4px;font-size:16px}
+.tile p{margin:0;font-size:12px;color:#756b83}
+.lav{background:#eee6ff}.pink{background:#ffe8ef}
+.yellow{background:#fff2d9}.mint{background:#e1f5eb}
+.blue{background:#e5f0ff}.peach{background:#ffeadf}
+.tile-icon{font-size:25px}
+.search{width:100%;padding:15px 17px;border:1px solid #eee3f8;border-radius:18px;background:#fff;outline:none;margin:7px 0 14px}
+.search:focus{border-color:#b9a2ed}
+.word-list{display:grid;gap:11px}
+.word-card{background:#fff;border-radius:20px;padding:16px;border:1px solid #f0eaf5}
+.word-row{display:flex;justify-content:space-between;align-items:center}
+.word{font-size:19px;font-weight:900;color:#8c6cc8}
+.tag{font-size:10px;background:#f1eaff;padding:5px 9px;border-radius:20px;color:#8765bf}
+.meaning{font-size:14px;margin:8px 0}
+.example{font-size:12px;color:#8a7e94;background:#fbf8ff;padding:10px;border-radius:12px}
+.back{background:#fff;padding:10px 14px;border-radius:13px;margin:8px 0 15px;color:#7961a7}
+.empty{text-align:center;color:#92869d;padding:30px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f0eaf4;padding:9px 4px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}
+.navbtn{background:none;color:#92879e;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.navbtn span{font-size:20px}
+.navbtn.active{color:#906dc9;font-weight:900}
+.feature-page{background:#fff;border-radius:24px;padding:21px;margin-top:12px}
+.feature-page h2{margin:0 0 8px}
+.feature-page p{color:#81758e;font-size:14px;line-height:1.6}
+.footer-note{text-align:center;font-size:11px;color:#aaa0b5;margin:25px 0}
 </style>
 </head>
 <body>
 <header>
-<div>
-<div class="logo">VYBE ✦</div>
-<div class="tagline">your world, your vibe, your rules</div>
-</div>
-<div style="font-size:23px">🎀</div>
+<div class="logo">VYBE<span>✦</span></div>
+<button class="heart" onclick="showPage('moods')">♡</button>
 </header>
 <main>
+
 <section id="home" class="page active">
-<div class="welcome">
-<h1>hey, welcome to your little world ☁️</h1>
-<p>A little creativity, a little fun, a little bit of you.</p>
+<div class="hero">
+<h1>Your world.<br>Your vibe. ✨</h1>
+<p>A little space to be completely you.</p>
+<div class="decoration">🎀</div>
 </div>
-<h2 class="section-title">explore your world ✨</h2>
+<div class="section-title">Explore your world</div>
+<p class="section-sub">Pick a vibe to get started</p>
 <div class="grid">
-<a class="card c1" href="#words" onclick="openPage('words')"><div class="emoji">💬</div><div><h3>GenZ Words</h3><p>Decode the internet language</p></div></a>
-<a class="card c2" href="#journal" onclick="openPage('journal')"><div class="emoji">🌷</div><div><h3>Journal</h3><p>Prompts, thoughts & little moments</p></div></a>
-<a class="card c3" href="#diary" onclick="openPage('diary')"><div class="emoji">📔</div><div><h3>Personal Diary</h3><p>Your private pages, your story</p></div></a>
-<a class="card c4" href="#create" onclick="openPage('create')"><div class="emoji">🎨</div><div><h3>Create</h3><p>Moodboards & scrapbooks</p></div></a>
-<a class="card c5" href="#play" onclick="openPage('play')"><div class="emoji">🎮</div><div><h3>Fun & Games</h3><p>Quizzes & boredom breakers</p></div></a>
-<a class="card c6" href="#moods" onclick="openPage('moods')"><div class="emoji">🌈</div><div><h3>My Moods</h3><p>Your feelings in colors</p></div></a>
-<a class="card c7" href="#future" onclick="openPage('future')"><div class="emoji">⭐</div><div><h3>My Future</h3><p>Dreams, plans & bucket lists</p></div></a>
+<button class="tile lav" onclick="showPage('words')"><div class="tile-icon">💬</div><h3>GenZ Words</h3><p>Decode the internet</p></button>
+<button class="tile pink" onclick="showPage('journal')"><div class="tile-icon">📓</div><h3>Journal</h3><p>Prompts & brain dumps</p></button>
+<button class="tile yellow" onclick="showPage('diary')"><div class="tile-icon">📝</div><h3>Personal Diary</h3><p>Your own little space</p></button>
+<button class="tile mint" onclick="showPage('create')"><div class="tile-icon">🧸</div><h3>Create</h3><p>Make something cute</p></button>
+<button class="tile blue" onclick="showPage('play')"><div class="tile-icon">🎲</div><h3>Fun & Games</h3><p>Play, explore, discover</p></button>
+<button class="tile peach" onclick="showPage('moods')"><div class="tile-icon">🌷</div><h3>My Moods</h3><p>How are you feeling?</p></button>
+<button class="tile pink" onclick="showPage('future')"><div class="tile-icon">🌙</div><h3>My Future</h3><p>Dream a little bigger</p></button>
 </div>
+<p class="footer-note">Made of little things that feel like you ♡</p>
 </section>
-<div id="words" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>GenZ Words 💬</h1><p>Your slang universe is coming.</p></div>
-<div id="journal" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Journal 🌷</h1><p>Your prompts & thoughts.</p></div>
-<div id="diary" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Personal Diary 📔</h1><p>Your private space.</p></div>
-<div id="create" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Create 🎨</h1><p>Your creative studio.</p></div>
-<div id="play" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Fun & Games 🎮</h1><p>Fun things to explore.</p></div>
-<div id="moods" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>My Moods 🌈</h1><p>Your mood space.</p></div>
-<div id="future" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>My Future ⭐</h1><p>Your dreams & goals.</p></div>
+
+<section id="words" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="hero"><h1>GenZ Words 💬</h1><p>Wait… what does that even mean? Find out here.</p></div>
+<input id="wordSearch" class="search" placeholder="🔍 Search a word..." oninput="searchWords()">
+<div id="wordList" class="word-list"></div>
+</section>
+
+<section id="journal" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="feature-page"><h2>Journal 📓</h2><p>Little prompts for big feelings, gratitude, brain dumps and letters to yourself.</p>
+<div class="tile pink"><h3>Today's prompt</h3><p>What is something you wish people understood about you?</p></div>
+<p>Journal activities are coming next ✨</p></div>
+</section>
+
+<section id="diary" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="feature-page"><h2>Personal Diary 📝</h2><p>Your personal space to write whatever you want. Your diary feature is coming next.</p></div>
+</section>
+
+<section id="create" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="feature-page"><h2>Create 🧸</h2><p>Scrapbooks, vision boards, aesthetics, quotes and My Era creations.</p></div>
+</section>
+
+<section id="play" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="feature-page"><h2>Fun & Games 🎲</h2><p>Personality quizzes, this-or-that, mini games, boredom breaker and random surprises.</p></div>
+</section>
+
+<section id="moods" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="feature-page"><h2>My Moods 🌷</h2><p>Check in with yourself, keep track of moods and celebrate little wins.</p></div>
+</section>
+
+<section id="future" class="page">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="feature-page"><h2>My Future 🌙</h2><p>Bucket lists, future-self letters, time capsules, dreams and goals.</p></div>
+</section>
 </main>
+
 <nav class="bottom">
-<button class="nav active" onclick="openPage('home')"><span>⌂</span>Home</button>
-<button class="nav" onclick="openPage('words')"><span>💬</span>Words</button>
-<button class="nav" onclick="openPage('diary')"><span>📔</span>Diary</button>
-<button class="nav" onclick="openPage('create')"><span>🎨</span>Create</button>
-<button class="nav" onclick="openPage('play')"><span>🎮</span>Play</button>
+<button class="navbtn active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
+<button class="navbtn" onclick="showPage('words',this)"><span>💬</span>Words</button>
+<button class="navbtn" onclick="showPage('create',this)"><span>✧</span>Create</button>
+<button class="navbtn" onclick="showPage('diary',this)"><span>📓</span>Diary</button>
+<button class="navbtn" onclick="showPage('play',this)"><span>♡</span>Play</button>
 </nav>
+
 <script>
-function openPage(id){
+const words=[
+["Aura","The energy or vibe someone gives off.","She has such a calm aura."],
+["Rizz","Charm or an ability to impress someone.","His confidence has rizz."],
+["Delulu","Slang for being unrealistically optimistic or imagining things.","I'm delulu but at least I'm happy."],
+["Slay","To do something exceptionally well.","You slayed that presentation!"],
+["Lowkey","Quietly, subtly, or a little bit.","I'm lowkey excited for tomorrow."],
+["Highkey","Very openly or strongly.","I highkey love this song."],
+["Flex","To show off something you're proud of.","That new notebook is a little flex."],
+["Sus","Suspicious or seeming questionable.","That excuse sounds sus."],
+["Mid","Mediocre or just average.","The movie was kinda mid."],
+["It's giving","Describes the vibe something reminds you of.","It's giving cozy autumn vibes."],
+["Ick","A sudden feeling of dislike or awkwardness.","That behavior gave me the ick."],
+["NPC","A joking term for someone acting predictably.","I felt like an NPC in that long queue."],
+["Main character","Feeling like the central character of your own life.","Walking in the rain felt main character."],
+["Core","A label for a particular aesthetic or interest.","That is so cottagecore."],
+["Brain rot","Slang for being overly absorbed in silly online content.","My brain rot is watching cat videos."],
+["POV","Point of view; sets up a perspective or scenario.","POV: it's finally the weekend."],
+["Bet","Okay, agreed, or challenge accepted.","Meet at 5? Bet."],
+["Vibe check","Checking the mood or energy of a situation.","Quick vibe check—are we all good?"],
+["Shook","Very surprised or amazed.","I was shook by that plot twist."],
+["Yapping","Talking a lot, often in a playful way.","We were yapping for three hours."],
+["Tea","Gossip or interesting news.","What's the tea?"],
+["Ghosting","Suddenly stopping communication without explanation.","They ghosted the group chat."],
+["Bussin","Really good, often describing food.","This pasta is bussin."],
+["Rent free","Something you can't stop thinking about.","That scene lives rent free in my head."],
+["Soft launch","A subtle reveal of something new.","She soft launched her new hobby."],
+["Hard launch","A clear, full public reveal.","They hard launched their project."],
+["Touch grass","A joking reminder to take a break and go offline.","Let's touch grass and take a walk."],
+["W","A win or something positive.","That was a huge W."],
+["L","A loss, mistake or disappointment.","I took an L on that quiz."],
+["Pookie","An affectionate nickname for someone or something cute.","My pookie little puppy."],
+["Fire","Really cool, impressive or excellent.","That playlist is fire."],
+["Cringe","Awkward or embarrassing.","I remembered my old post. So cringe."],
+["Era","A phase, mood or chapter of your life.","I'm in my study era."],
+["Manifest","To focus on or hope for something you want.","Manifesting a peaceful week."],
+["Iconic","Memorable, distinctive or legendary.","That moment was iconic."],
+["Ate","Did something extremely well.","She ate that performance."],
+["No cap","No lie; genuinely or honestly.","This is my favorite, no cap."],
+["Cap","A lie or something untrue.","That's cap!"],
+["FOMO","Fear of missing out on something.","I got FOMO seeing their trip."],
+["YOLO","You only live once; a reminder to enjoy life.","YOLO, let's try the new hobby."],
+["Stan","A very enthusiastic fan.","I'm a stan of that artist."],
+["Lore","The backstory or history behind someone or something.","Tell me the lore behind this meme."],
+["Plot twist","An unexpected change or surprise.","Plot twist: I actually enjoyed studying."],
+["Aesthetic","A particular visual style or mood.","I love the vintage aesthetic."]
+];
+
+function renderWords(list){
+const container=document.getElementById('wordList');
+if(!list.length){
+container.innerHTML='<div class="empty">No words found 🥺<br>Try another search.</div>';
+return;
+}
+container.innerHTML=list.map(x=>`
+<article class="word-card">
+<div class="word-row"><span class="word">${x[0]}</span><span class="tag">SLANG ✦</span></div>
+<div class="meaning">${x[1]}</div>
+<div class="example">💭 “${x[2]}”</div>
+</article>`).join('');
+}
+function searchWords(){
+const q=document.getElementById('wordSearch').value.toLowerCase().trim();
+renderWords(words.filter(x=>x.join(' ').toLowerCase().includes(q)));
+}
+function showPage(id,btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
-const map={home:0,words:1,journal:0,diary:2,create:3,play:4,moods:0,future:0};
-document.querySelectorAll('.nav')[map[id]].classList.add('active');
+const page=document.getElementById(id);
+if(page)page.classList.add('active');
+document.querySelectorAll('.navbtn').forEach(n=>n.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else{
+const navMap={home:0,words:1,create:2,diary:3,play:4};
+const nav=document.querySelectorAll('.navbtn')[navMap[id]];
+if(nav)nav.classList.add('active');
+}
 window.scrollTo(0,0);
 }
+renderWords(words);
 </script>
 </body>
 </html>
