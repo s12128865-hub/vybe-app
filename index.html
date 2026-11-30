@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYBE ✦</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f4ff;color:#393344;font-family:Arial,sans-serif}
+header{padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:900;color:#9877dc;letter-spacing:1px}
+.tagline{font-size:12px;color:#9b91ac}
+main{padding:12px 18px 100px}
+.welcome{background:linear-gradient(135deg,#e9ddff,#fce5f3,#fff0d8);padding:23px;border-radius:26px;margin-bottom:22px}
+.welcome h1{font-size:23px;margin:0 0 8px}
+.welcome p{font-size:13px;color:#6e627d;margin:0}
+.section-title{font-size:19px;margin:20px 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{min-height:150px;padding:17px;border-radius:23px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#453b54;transition:transform .2s}
+.card:active{transform:scale(.97)}
+.card .emoji{font-size:30px}
+.card h3{margin:10px 0 5px;font-size:16px}
+.card p{font-size:11px;margin:0;line-height:1.5;color:#756980}
+.c1{background:#eee4ff}.c2{background:#ffe5ef}.c3{background:#fff0d6}.c4{background:#e1f3e8}.c5{background:#e2eaff}.c6{background:#fbe4ff}.c7{background:#ffeadf}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 5px 20px;display:flex;justify-content:space-around;border-top:1px solid #eee5f7}
+.nav{border:0;background:none;color:#92869f;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav span{font-size:20px}
+.nav.active{color:#9875d8;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.back{border:0;background:#eee4ff;padding:10px 15px;border-radius:15px;color:#7555aa;margin-bottom:18px}
+@media(min-width:600px){main{max-width:650px;margin:auto}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="logo">VYBE ✦</div>
+<div class="tagline">your world, your vibe, your rules</div>
+</div>
+<div style="font-size:23px">🎀</div>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="welcome">
+<h1>hey, welcome to your little world ☁️</h1>
+<p>A little creativity, a little fun, a little bit of you.</p>
+</div>
+<h2 class="section-title">explore your world ✨</h2>
+<div class="grid">
+<a class="card c1" href="#words" onclick="openPage('words')"><div class="emoji">💬</div><div><h3>GenZ Words</h3><p>Decode the internet language</p></div></a>
+<a class="card c2" href="#journal" onclick="openPage('journal')"><div class="emoji">🌷</div><div><h3>Journal</h3><p>Prompts, thoughts & little moments</p></div></a>
+<a class="card c3" href="#diary" onclick="openPage('diary')"><div class="emoji">📔</div><div><h3>Personal Diary</h3><p>Your private pages, your story</p></div></a>
+<a class="card c4" href="#create" onclick="openPage('create')"><div class="emoji">🎨</div><div><h3>Create</h3><p>Moodboards & scrapbooks</p></div></a>
+<a class="card c5" href="#play" onclick="openPage('play')"><div class="emoji">🎮</div><div><h3>Fun & Games</h3><p>Quizzes & boredom breakers</p></div></a>
+<a class="card c6" href="#moods" onclick="openPage('moods')"><div class="emoji">🌈</div><div><h3>My Moods</h3><p>Your feelings in colors</p></div></a>
+<a class="card c7" href="#future" onclick="openPage('future')"><div class="emoji">⭐</div><div><h3>My Future</h3><p>Dreams, plans & bucket lists</p></div></a>
+</div>
+</section>
+<div id="words" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>GenZ Words 💬</h1><p>Your slang universe is coming.</p></div>
+<div id="journal" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Journal 🌷</h1><p>Your prompts & thoughts.</p></div>
+<div id="diary" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Personal Diary 📔</h1><p>Your private space.</p></div>
+<div id="create" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Create 🎨</h1><p>Your creative studio.</p></div>
+<div id="play" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>Fun & Games 🎮</h1><p>Fun things to explore.</p></div>
+<div id="moods" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>My Moods 🌈</h1><p>Your mood space.</p></div>
+<div id="future" class="page"><button class="back" onclick="openPage('home')">← Back</button><h1>My Future ⭐</h1><p>Your dreams & goals.</p></div>
+</main>
+<nav class="bottom">
+<button class="nav active" onclick="openPage('home')"><span>⌂</span>Home</button>
+<button class="nav" onclick="openPage('words')"><span>💬</span>Words</button>
+<button class="nav" onclick="openPage('diary')"><span>📔</span>Diary</button>
+<button class="nav" onclick="openPage('create')"><span>🎨</span>Create</button>
+<button class="nav" onclick="openPage('play')"><span>🎮</span>Play</button>
+</nav>
+<script>
+function openPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+const map={home:0,words:1,journal:0,diary:2,create:3,play:4,moods:0,future:0};
+document.querySelectorAll('.nav')[map[id]].classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
